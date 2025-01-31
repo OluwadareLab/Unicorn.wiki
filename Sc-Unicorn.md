@@ -2,10 +2,6 @@
 
 ScUnicorn is a blind super-resolution algorithm designed for enhancing single-cell Hi-C (scHi-C) data. By dynamically learning degradation kernels and leveraging iterative restoration loops, ScUnicorn improves the resolution of Hi-C data while maintaining biological fidelity.
 
-# UniCorn: Unified System for scHi-C Data Enhancement and 3D Genome Structure Reconstruction
-
-UniCorn integrates two powerful subsystems: **ScUnicorn** for super-resolution enhancement of single-cell Hi-C (scHi-C) data and **3DUnicorn** for 3D genome structure reconstruction. This system enables high-resolution chromatin modeling and structural inference from sparse and noisy Hi-C data.
-
 ---
 
 ## Features
@@ -13,10 +9,6 @@ UniCorn integrates two powerful subsystems: **ScUnicorn** for super-resolution e
   - No pre-defined LR-HR pairs required
   - Dynamic degradation kernel learning
   - Iterative restoration for enhanced resolution
-- **3DUnicorn:** 3D Genome Structure Reconstruction
-  - Converts Hi-C matrices into 3D structural models
-  - Optimization-based chromatin modeling
-  - Outputs `.pdb` structures and quantitative metrics
 
 ---
 
