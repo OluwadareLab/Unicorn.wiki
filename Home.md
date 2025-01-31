@@ -4,3 +4,6 @@ Welcome to the Unicorn wiki!
 
 [Sc-Unicorn](https://github.com/OluwadareLab/Unicorn/wiki/Sc-Unicorn)
 
+[3DUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/3DUnicorn)
+
+
