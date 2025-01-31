@@ -2,6 +2,11 @@
 3DUnicorn enhances 3D genome reconstruction from single-cell Hi-C data using blind super-resolution and optimization for accurate, high-resolution chromatin modeling.
 
 ---
+**Features:
+- **3DUnicorn:** 3D Genome Structure Reconstruction
+  - Converts Hi-C matrices into 3D structural models
+  - Optimization-based chromatin modeling
+  - Outputs `.pdb` structures and quantitative metrics
 
 ## 📂 Folder Structure  
 
