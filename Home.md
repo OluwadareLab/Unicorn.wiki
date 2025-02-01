@@ -1,9 +1,12 @@
 # **Welcome to the Unicorn wiki!**
 
-![figure_1-min](https://github.com/user-attachments/assets/6673b7cb-3f02-47a6-a45d-a7c9bb7d0c5d)
-
-
 [OluwadareLab, University of Colorado, Colorado Springs](https://uccs-bioinformatics.com/)
+
+---
+
+<img src="https://github.com/user-attachments/assets/6673b7cb-3f02-47a6-a45d-a7c9bb7d0c5d" width="400">
+
+Follow the links below to get started with Unicorn
 
 [ScUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/ScUnicorn)
 
