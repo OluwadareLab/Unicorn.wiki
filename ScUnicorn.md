@@ -151,9 +151,8 @@ Chandrashekar, M. B., Menon, R., Olowofila, S., & Oluwadare, O. (2025). Unicorn:
 
 ---
 
-## For 3D Genome reconstruction follow the instructions in 
+### For 3D Genome reconstruction follow the instructions in **[3DUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/3DUnicorn)**
 
----
 ## Contributors
 - M. B. Chandrashekar
 - R. Menon
