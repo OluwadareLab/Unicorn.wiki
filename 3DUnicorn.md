@@ -42,7 +42,7 @@ python3 main.py --parameters parameters.txt
 Define the following parameters in the parameters.txt file:
 	• NUM: Number of models to generate.
 	• OUTPUT_FOLDER: Path to save results.
-	• INPUT_FILE: Path to the Hi-C contact file (tuple or square matrix format).
+	• INPUT_FILE: Path to the Hi-C contact file (tuple or square matrix format) and this input is generated from model called [mouse_data_model_scunicorn.npz](https://zenodo.org/records/14750810/files/mouse_data_model_scunicorn.npz?download=1), this needs to convert into HiC contact matrix file in tuple format.
 	• CONVERT_FACTOR: distance = 1 / (IF) ^ factor		
 	• The program searches for factor within [0.1, 2.0] (default step size: 0.1) if not specified.
 	• VERBOSE: true or false for controlling gradient output during optimization.
