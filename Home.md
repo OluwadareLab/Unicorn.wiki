@@ -1,6 +1,6 @@
-# **Welcome to the Unicorn wiki!**
+##   **Welcome to the Unicorn wiki!**
 
-[OluwadareLab, University of Colorado, Colorado Springs](https://uccs-bioinformatics.com/)
+**[OluwadareLab, University of Colorado, Colorado Springs](https://uccs-bioinformatics.com/)**
 
 ---
 
@@ -8,8 +8,7 @@
 
 Follow the links below to get started with Unicorn
 
-[ScUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/ScUnicorn)
+> **1.  [ScUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/ScUnicorn)**
 
-[3DUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/3DUnicorn)
-
+> **2.  [3DUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/3DUnicorn)**
 
