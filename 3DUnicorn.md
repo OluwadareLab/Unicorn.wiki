@@ -106,6 +106,8 @@ Define the following parameters in the `parameters.txt` file:
 Refer to the examples/ folder for sample inputs of tuple format matrix file and configurations.
 
 ---
+## 📤 Output
+
 3DUnicorn generates the following files:
 
 - `*.pdb`: 3D reconstructed genome structure files. Visualize using tools like PyMOL, Chimera, or GenomeFlow.
