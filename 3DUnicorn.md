@@ -57,6 +57,9 @@ python3 generate_hr.py --model_path /path/to/model.npz \
 - `--data_path`: Path to the low-resolution input image (`.png`).
 - `--output_path`: Path to save the generated high-resolution image (`.png`).
 
+- The pre-trained model is available on [Zenodo](https://zenodo.org/record/14750810).
+- The dataset used for training is also available on [Zenodo](https://zenodo.org/record/14750810).
+
 ### 🐍 Step 2: Convert HR Images to Hi-C Matrices
 
 After generating the HR image, the script automatically converts it into a Hi-C contact matrix and tuple format:
