@@ -100,12 +100,14 @@ Define the following parameters in the `parameters.txt` file:
 
 🔍 Example
 
-Refer to the examples/ folder for sample inputs and configurations.
+Refer to the examples/ folder for sample inputs of tuple format matrix file and configurations.
 
-📤 Output
+---
 3DUnicorn generates the following files:
-	• *.pdb: 3D reconstructed genome structure. Visualize using tools like PyMOL, Chimera, or GenomeFlow.
-	• *_Finalscores.txt: Summarizes the best model generated, including Spearman correlation, Pearson correlation, and other 		   key metrics.
-	• *_pearsoncorr.txt: Lists the Pearson correlation values for all generated models.
-	• *_rmsd.txt: Contains the Root Mean Square Deviation (RMSD) values for all generated models.
+
+- `*.pdb`: 3D reconstructed genome structure files. Visualize using tools like PyMOL, Chimera, or GenomeFlow.
+- `*_Finalscores.txt`: Summarizes the best model generated, including Spearman correlation, Pearson correlation, and other key metrics.
+- `*_pearsoncorr.txt`: Lists the Pearson correlation values for all generated models.
+- `*_rmsd.txt`: Contains the Root Mean Square Deviation (RMSD) values for all generated models.
+d.txt: Contains the Root Mean Square Deviation (RMSD) values for all generated models.
 
