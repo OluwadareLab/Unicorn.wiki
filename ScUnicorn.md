@@ -144,10 +144,10 @@ bash inference.sh
 ## Pre-Trained Models & Data Availability
 
 ### Citation
-Chandrashekar, M. B., Menon, R., Olowofila, S., & Oluwadare, O. (2025). Unicorn: Enhancing Single-Cell Hi-C Data with Blind Super-Resolution for 3D Genome Structure Reconstruction [Data set]. Zenodo. https://doi.org/10.5281/zenodo.14750810
+Chandrashekar, M. B., Menon, R., Olowofila, S., & Oluwadare, O. (2025). Unicorn: Enhancing Single-Cell Hi-C Data with Blind Super-Resolution for 3D Genome Structure Reconstruction [Data set]. Zenodo. https://doi.org/10.5281/zenodo.15066355
 
-- The trained model is available on [Zenodo](https://zenodo.org/record/14750810).
-- The dataset used for training is also available on [Zenodo](https://zenodo.org/record/14750810).
+- The trained model is available on [Zenodo](https://doi.org/10.5281/zenodo.15066355).
+- The dataset used for training is also available on [Zenodo](https://doi.org/10.5281/zenodo.15066355).
 
 ---
 
