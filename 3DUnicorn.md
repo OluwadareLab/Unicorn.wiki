@@ -5,13 +5,14 @@
 
 ## 📂 Folder Structure  
 
+- **`Reproducibility/`**: Folder containing TM-score analysis results for 3DUnicorn vs SCL models.  
 - **`examples/`**: Example input data and configurations for running 3DUnicorn.  
 - **`src/`**: Python source code, including utilities for:  
   - Input processing  
   - Distance matrix conversion  
   - Structure optimization  
   - Output generation  
-- **`Scores/`**: Directory for saving results, including `.pdb` files.  
+- **`src/Scores/`**: Directory for saving results, including `.pdb` files.  
 
 ---
 
@@ -45,9 +46,11 @@ Define the following parameters in the parameters.txt file:
 	• LEARNING_RATE: Adjust the optimization step size (max recommended: 1).
 	• MAX_ITERATION: Maximum optimization iterations (may converge earlier).
 
+📌 Note: To run 3DUnicorn on different input datasets, update the data_path variable in main.py accordingly.
+
 🔍 Example
 
-Refer to the examples/ folder for sample inputs and configurations.
+Refer to the examples/ folder for sample RAW inputs and configurations.
 
 📤 Output
 3DUnicorn generates the following files:
