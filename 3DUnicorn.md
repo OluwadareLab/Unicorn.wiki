@@ -31,7 +31,7 @@ A Hi-C contact file with rows in the following format:
 2. Execute the following command:  
 
 ```bash
-python3 main.py --parameters parameters.txt
+python3 main.py --parameters ../examples/parameters.txt
 
 🔧 Configuration (parameters.txt):
 Define the following parameters in the parameters.txt file:
