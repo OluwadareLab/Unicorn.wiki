@@ -43,7 +43,7 @@ Define the following parameters in the parameters.txt file:
 	• NUM: Number of models to generate.
 	• OUTPUT_FOLDER: Path to save results.
 	• INPUT_FILE: Path to the Hi-C contact file (tuple format).
-        • MODEL_PATH: Path to the pre-trained model in .pytorch format, accessed from **ScUnicorn/checkpoint/scunicorn_model.pytorch **
+        • MODEL_PATH: Path to the pre-trained model in .pytorch format, accessed from ScUnicorn/checkpoint/scunicorn_model.pytorch
 	• CONVERT_FACTOR: distance = 1 / (IF) ^ factor		
 	• The program searches for factor within [0.1, 2.0] (default step size: 0.1) if not specified.
 	• VERBOSE: true or false for controlling gradient output during optimization.
