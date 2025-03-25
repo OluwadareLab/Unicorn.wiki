@@ -54,6 +54,9 @@ Define the following parameters in the parameters.txt file:
 
 Refer to the examples/ folder for sample inputs and configurations.
 
+📌 Note: The Hi-C input contact map should be located at the specified path and copy it under examples folder.
+   For example: data_path: ScUnicorn/data/mouse_test_data/chr11_500kb.txt
+
 📤 Output
 3DUnicorn generates the following files:
 	• *.pdb: 3D reconstructed genome structure. Visualize using tools like PyMOL, Chimera, or GenomeFlow.
