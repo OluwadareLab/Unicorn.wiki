@@ -1,162 +1,130 @@
-# ScUnicorn: Blind Super-Resolution for scHi-C Data
+## Important Notice
 
-ScUnicorn is a blind super-resolution algorithm designed for enhancing single-cell Hi-C (scHi-C) data. By dynamically learning degradation kernels and leveraging iterative restoration loops, ScUnicorn improves the resolution of Hi-C data while maintaining biological fidelity.
+Due to GitHub’s file size limitations, the `train.npz`, `valid.npz`, and `test.npz` files could not be uploaded to the repository.  
+You can **download them from Zenodo** using the following link:
 
-## Features
-- **Blind Super-Resolution**: No pre-defined LR-HR pairs required.
-- **Dynamic Degradation Kernels**: Learn optimal degradation models.
-- **Iterative Restoration**: Alternating mechanism for enhanced resolution.
-- **CLI-Based Workflow**: Runs via command-line scripts, similar to HiCForecast.
+[Download ScUnicorn Dataset](https://zenodo.org/uploads/15079331?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImRkYzI5MmQwLTdmYWQtNGIwNi04YWIzLWU4ZmViYzMxNmNlOSIsImRhdGEiOnt9LCJyYW5kb20iOiJlMmI0NmNhYjliNWY5ZjA2N2I5ZThkN2EwMDgzODk3ZCJ9.Ql-dXIRmoFgjZXe4Psw3G-mv_uAmM8bqLrfKhNC92PdoLPgCKEIKaRob73gZrYcNV7hW9Bc3XF_pk6ml8fL22A)
 
----
+### **Where to Place the Downloaded Files**
+Once downloaded, place the files in the **data/** directory as follows:
+
+```
+ScUnicorn/
+│
+├── data/
+│   ├── train.npz    # Training dataset
+│   ├── valid.npz    # Validation dataset
+│   ├── test.npz     # Testing dataset
+│
+```
+
+After placing the files correctly, you can proceed with the setup and training instructions below.
+
+## Setup Instructions
+
+Clone this repository locally using the command:
+```bash
+git clone https://github.com/OluwadareLab/Unicorn.git && cd Unicorn
+```
+
+Pull the ScUnicorn docker image from Docker Hub using the command:
+```bash
+docker pull oluwadarelab/unicorn:latest
+```
+This may take a few minutes. Once finished, check that the image was successfully pulled using:
+```bash
+docker image ls
+```
+
+Run the ScUnicorn container and mount the present working directory to the container using:
+```bash
+docker run --rm --gpus all -it --name scunicorn -v ${PWD}:${PWD} oluwadarelab/unicorn
+```
 
 ## Folder Structure
 ```
 ScUnicorn/
-├── configs/                         # Configuration files
-│   ├── default_config.yaml          # Default model and training settings
-├── example_data/                     # Example dataset directory
-│   ├── raw/                          # Raw input files
-│   ├── processed/                     # Processed dataset directory
+│
+├── configs/                          # Configuration files
+│   ├── default_config.yaml           # Default model and training settings
+│
 ├── models/                           # Model components
-│   ├── degradation_kernel.py
-│   ├── restoration_loop.py
-│   ├── scunicorn.py                   # Main model integration
-├── scripts/                           # Execution scripts
-│   ├── process_hic_data.py            # Converts raw data to .npy format
-│   ├── process_hic_data.sh            # Bash script for data preprocessing
-│   ├── makedata.py                     # Extracts patches for training
-│   ├── makedata.sh                     # Bash script for patch extraction
-│   ├── train_scunicorn.py              # Training script
-│   ├── train.sh                         # Bash script for training
-│   ├── generate_hr.py                  # Inference script
-│   ├── inference.sh                     # Bash script for inference
-│   ├── evaluate.py                     # Model evaluation script
-├── utils/                             # Utility functions
-│   ├── data_loader.py
-│   ├── metrics.py
-│   ├── visualization.py
-│   ├── logger.py
-├── trained_model/                     # Pre-trained models
-├── logs/                               # Training and evaluation logs
-├── requirements.txt                    # Python dependencies
-└── README.md                           # Project documentation
+│   ├── degradation_kernel.py         # Degradation kernel functions
+│   ├── restoration_loop.py           # Iterative restoration module
+│   ├── scunicorn.py                  # Main model integration
+│
+├── output/                           # Output of generate_hr.py will be stored here
+│
+├── scripts/                          # Execution scripts
+│   ├── generate_hr.py                # High-resolution generation script
+│   ├── training/                     # Model training scripts
+│   │   ├── train.py                  # Training script for ScUnicorn
+│   │   ├── infer.py                  # Inference script for trained model
+│
+├── checkpoint/                       # Model checkpoints
+│   ├── scunicorn_model.pytorch       # Saved ScUnicorn model checkpoint
+│
+├── utils/                            # Utility functions
+│   ├── data_loader.py                # Data loading utilities
+│   ├── metrics.py                    # Performance evaluation metrics
+│   ├── visualization.py              # Visualization tools
+│   ├── logger.py                     # Logging functions
+│
+├── data/                             # Dataset storage
+│   ├── train.npz                     # Training dataset
+│   ├── valid.npz                     # Validation dataset
+│   ├── test.npz                      # Testing dataset
+│   ├── mouse_test_data/              # Sample test data
+│   │   ├── chr3_100kb.txt
+│   │   ├── chr11_100kb.txt
+│   │   ├── chr3_500kb.txt
+│   │   ├── chr11_500kb.txt
+│
+├── requirements.txt                   # Python dependencies
+├── README.md                          # Project documentation
 ```
 
----
+## Training Instructions
 
-## Installation
+To train the ScUnicorn model, navigate to the `scripts/training` directory and run:
 
-### **Install Dependencies**
 ```bash
-pip install -r requirements.txt
+python3 train.py --train_data ../../data/train.npz --valid_data ../../data/valid.npz --epochs 50 --batch_size 64 --lr 0.0003
 ```
 
----
+This command will:
+- Load training data from `data/train.npz`
+- Load validation data from `data/valid.npz`
+- Train the model for 50 epochs with a batch size of 64
+- Save the trained model in `checkpoint/scunicorn.pth`
 
-## Data Preprocessing
-### **Step 1: Convert Raw Hi-C Data to .npy Format**
+## Inference Instructions
+
+To run inference using the trained ScUnicorn model, navigate to the `scripts/training` directory and run:
+
 ```bash
-cd scripts
-python3 process_hic_data.py --file_path ./../example_data/raw/Mouse_chr3_500kb.txt --output_path ./../example_data/processed/Mouse_chr3_500kb.npy
-python3 process_hic_data.py --file_path ./../example_data/raw/mouse_chr11_50kb.png --output_path ./../example_data/processed/mouse_chr11_50kb.npy
-cd ..
+python3 infer.py --input ../../data/test.npz --checkpoint ../../checkpoint/scunicorn_model.pytorch --output ../../output/
 ```
-**Expected Output:**
-- `Mouse_chr3_500kb.npy` saved in `processed/`
-- `mouse_chr11_50kb.npy` saved in `processed/`
 
-Alternatively, use the bash script:
+This command will:
+- Load the trained model from `checkpoint/scunicorn_model.pytorch`
+- Run inference on test data from `data/test.npz`
+- Save the output predictions in the `output/` directory
+
+## Generating HR Maps
+
+To generate high-resolution (HR) Hi-C maps using the trained ScUnicorn model, navigate to the `scripts/` directory and run:
+
 ```bash
-cd scripts
-bash process_hic_data.sh
+python3 generate_hr.py --model_path ../checkpoint/scunicorn_model.pytorch --data_path ../data/mouse_test_data/chr3_100kb.txt --output_image_path ../output/output.png --output_hic_path ../output/output.txt
 ```
 
-### **Step 2: Extract Hi-C Patches for Training**
-```bash
-cd scripts
-python3 makedata.py --input_dir ./../example_data/processed/ --output_folder ./../example_data/processed_patches/ --sub_mat_n 64 --chromosomes chr3 chr11
-cd ..
-```
-**Expected Output:**
-- `data_chr3_64.npy` and `data_chr11_64.npy` saved in `processed_patches/input_patches/`
-- Training patches saved in `processed_patches/train_patches/`
+This command will:
+- Load the trained model from `checkpoint/scunicorn_model.pytorch`
+- Use the input Hi-C file `data/mouse_test_data/chr3_100kb.txt`
+- Generate an HR Hi-C map and save it as an image in `output/output.png`
+- Save the HR Hi-C matrix in `output/output.txt`
 
-Alternatively, use the bash script:
-```bash
-cd scripts
-bash makedata.sh
-```
+## Next Steps
 
----
-
-## Training
-### **Run Training with CLI Arguments**
-```bash
-cd scripts
-torchrun --nproc_per_node=1 --master_port=4321 train_scunicorn.py \
-  --epoch 10 --batch_size 8 --learning_rate 0.001 --data_train_path ./../example_data/processed_patches/train_patches/ \
-  --resume_epoch 0 --num_gpu 1 --device_id 0 --num_workers 1 --loss mse --early_stoppage_epochs 5 --early_stoppage_start 100
-cd ..
-```
-**Expected Output:**
-- Training logs saved in `logs/`
-- Checkpoints saved in `checkpoints/` as `scunicorn_epoch_*.pth`
-
-Alternatively, use the bash script:
-```bash
-cd scripts
-bash train.sh
-```
-
----
-
-## Model Evaluation
-### **Run `evaluate.py`**
-```bash
-cd scripts
-python3 evaluate.py --checkpoint_path ./../trained_model/scunicorn_epoch_10.pth --data_val_path ./../example_data/processed_patches/input_patches/data_chr3_64.npy
-cd ..
-```
-**Expected Output:**
-- Evaluation results printed and saved in `logs/`
-
----
-
-## Inference
-### **Run `generate_hr.py`**
-```bash
-cd scripts
-python3 generate_hr.py --model_path ./../trained_model/scunicorn_epoch_10.npz --data_path ./../example_data/processed_patches/input_patches/data_chr3_64.npy --output_path ./../ScUnicorn_prediction/scunicorn_hr.npy
-cd ..
-```
-**Expected Output:**
-- High-resolution prediction saved as `ScUnicorn_prediction/scunicorn_hr.npy`
-
-Alternatively, use the bash script:
-```bash
-cd scripts
-bash inference.sh
-```
-
----
-
-## Pre-Trained Models & Data Availability
-
-### Citation
-Chandrashekar, M. B., Menon, R., Olowofila, S., & Oluwadare, O. (2025). Unicorn: Enhancing Single-Cell Hi-C Data with Blind Super-Resolution for 3D Genome Structure Reconstruction [Data set]. Zenodo. https://doi.org/10.5281/zenodo.15066355
-
-- The trained model is available on [Zenodo](https://doi.org/10.5281/zenodo.15066355).
-- The dataset used for training is also available on [Zenodo](https://doi.org/10.5281/zenodo.15066355).
-
----
-
-### For 3D Genome reconstruction follow the instructions in **[3DUnicorn](https://github.com/OluwadareLab/Unicorn/wiki/3DUnicorn)**
-
-## Contributors
-- M. B. Chandrashekar
-- R. Menon
-- S. Olowofila
-- O. Oluwadare
-
-
+The `output/output.txt` file generated from the **Generating HR Maps** step can be used in the next stage of **3D Unicorn** for **3D reconstruction**.
