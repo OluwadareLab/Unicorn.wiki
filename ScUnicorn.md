@@ -18,7 +18,7 @@ ScUnicorn/
 │
 ```
 
-After placing the files correctly, you can proceed with the setup and training instructions below.
+After placing the files correctly, you will get the folder structure as seen below. You can then proceed with the training instructions below.
 
 ## Setup Instructions
 
