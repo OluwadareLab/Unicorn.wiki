@@ -27,29 +27,34 @@ A Hi-C contact file with rows in the following format:
 
 ## 🚀 Usage  
 
+### Install Dependencies
+> ```bash
+> pip install -r requirements.txt
+
 ### 🐍 **Running 3DUnicorn (Python)**  
 
 1. Navigate to the `src/` directory using the command:
 
-   ```bash
-   cd src
+> ```bash
+> cd src
 
 2. Execute the following command:  
 
-```bash
-python3 main.py --parameters ../examples/parameters.txt
+> ```bash
+> python3 main.py --parameters ../examples/parameters.txt
 
-🔧 Configuration (parameters.txt):
-Define the following parameters in the parameters.txt file:
-	• NUM: Number of models to generate.
-	• OUTPUT_FOLDER: Path to save results.
-	• INPUT_FILE: Path to the Hi-C contact file (tuple format).
-        • MODEL_PATH: Path to the pre-trained model in .pytorch format, accessed from ScUnicorn/checkpoint/scunicorn_model.pytorch and copy under examples folder by creating new folder called Model.
-	• CONVERT_FACTOR: distance = 1 / (IF) ^ factor		
-	• The program searches for factor within [0.1, 2.0] (default step size: 0.1) if not specified.
-	• VERBOSE: true or false for controlling gradient output during optimization.
-	• LEARNING_RATE: Adjust the optimization step size (max recommended: 1).
-	• MAX_ITERATION: Maximum optimization iterations (may converge earlier).
+###  🔧 Configuration (parameters.txt):
+
+### Define the following parameters in the parameters.txt file:
+* NUM: Number of models to generate.
+* OUTPUT_FOLDER: Path to save results.
+* INPUT_FILE: Path to the Hi-C contact file (tuple format).
+* MODEL_PATH: Path to the pre-trained model in .pytorch format, accessed from ScUnicorn/checkpoint/scunicorn_model.pytorch and copy under examples folder by creating new folder called Model.
+* CONVERT_FACTOR: distance = 1 / (IF) ^ factor		
+* The program searches for factor within [0.1, 2.0] (default step size: 0.1) if not specified.
+* VERBOSE: true or false for controlling gradient output during optimization.
+* LEARNING_RATE: Adjust the optimization step size (max recommended: 1).
+* MAX_ITERATION: Maximum optimization iterations (may converge earlier).
 
 🔍 Example
 
