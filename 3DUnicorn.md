@@ -56,7 +56,7 @@ Define the following parameters in the parameters.txt file:
 Refer to the examples/ folder for sample inputs and configurations.
 
 📌 Note: The Hi-C input contact map should be located at the specified path and accessed from ScUnicorn/data/mouse_test_data/chr11_500kb.txt
- and copy it under examples folder.
+ and copy it under examples folder by creating new folder RAW.
 
 📤 Output
 
