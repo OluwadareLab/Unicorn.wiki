@@ -43,7 +43,7 @@ Define the following parameters in the parameters.txt file:
 	• NUM: Number of models to generate.
 	• OUTPUT_FOLDER: Path to save results.
 	• INPUT_FILE: Path to the Hi-C contact file (tuple format).
-        • MODEL_PATH: Path to the pre-trained model in .pytorch format, accessed from ScUnicorn/checkpoint/scunicorn_model.pytorch
+        • MODEL_PATH: Path to the pre-trained model in .pytorch format, accessed from ScUnicorn/checkpoint/scunicorn_model.pytorch and copy under examples folder by creating new folder called Model.
 	• CONVERT_FACTOR: distance = 1 / (IF) ^ factor		
 	• The program searches for factor within [0.1, 2.0] (default step size: 0.1) if not specified.
 	• VERBOSE: true or false for controlling gradient output during optimization.
@@ -54,10 +54,11 @@ Define the following parameters in the parameters.txt file:
 
 Refer to the examples/ folder for sample inputs and configurations.
 
-📌 Note: The Hi-C input contact map should be located at the specified path and copy it under examples folder.
-   For example: data_path: ScUnicorn/data/mouse_test_data/chr11_500kb.txt
+📌 Note: The Hi-C input contact map should be located at the specified path and accessed from ScUnicorn/data/mouse_test_data/chr11_500kb.txt
+ and copy it under examples folder.
 
 📤 Output
+
 3DUnicorn generates the following files:
 	• *.pdb: 3D reconstructed genome structure. Visualize using tools like PyMOL, Chimera, or GenomeFlow.
 	• *_Finalscores.txt: Summarizes the best model generated, including Spearman correlation, Pearson correlation, and other key metrics.
