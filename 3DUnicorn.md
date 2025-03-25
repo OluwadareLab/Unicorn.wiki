@@ -50,7 +50,7 @@ Define the following parameters in the parameters.txt file:
 
 🔍 Example
 
-Refer to the examples/ folder for sample RAW inputs and configurations.
+Refer to the examples/ folder for sample inputs and configurations.
 
 📤 Output
 3DUnicorn generates the following files:
