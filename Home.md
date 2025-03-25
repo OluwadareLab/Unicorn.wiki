@@ -4,7 +4,7 @@
 
 ---
 
-<img src="https://github.com/user-attachments/assets/6673b7cb-3f02-47a6-a45d-a7c9bb7d0c5d" width="100">
+<img src="https://github.com/user-attachments/assets/6673b7cb-3f02-47a6-a45d-a7c9bb7d0c5d" width="250">
 
 ## Setup Instructions
 
