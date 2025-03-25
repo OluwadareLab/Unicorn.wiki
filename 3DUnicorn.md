@@ -51,8 +51,9 @@ For example: `../examples/parameters.txt`
 * MAX_ITERATION: Maximum optimization iterations (may converge earlier).
 
 **Note:** 
-* The Hi-C input contact map is a RAW (unenhanced) scHi-C data. 
-* The Model path 
+* The Hi-C input file is the path to a RAW (unenhanced) scHi-C contact map data. 
+* The Model path is the path to a trained scUnicorn model.
+
 **Configuration (parameters.txt):**
 * Modify **MODEL_PATH** parameter. Provide model path: `./../../ScUnicorn/checkpoint/scunicorn_model.pytorch`
 * Modify **INPUT_FILE** parameter. Provide input file: `./../../ScUnicorn/data/mouse_test_data/chr11_500kb.txt`
