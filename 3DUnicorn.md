@@ -1,7 +1,4 @@
 
-
----
-
 ## 1: Change Directory from Unicorn Home to 3D Unicorn Folder
 
 > `cd 3DUnicorn/`
