@@ -3,7 +3,12 @@
 
 ---
 
-## 📂 Folder Structure  
+## Step 1: Change Directory from Unicorn Home to 3D Unicorn Folder
+
+> `cd 3DUnicorn/`
+
+📂 Folder Structure  
+Below is the File Structure inside the 3DUnicorn Directory
 
 - **`Reproducibility/`**: Folder containing TM-score analysis results for 3DUnicorn vs SCL models.  
 - **`examples/`**: Example input data and configurations for running 3DUnicorn.  
@@ -17,53 +22,46 @@
 
 ---
 
-## 📊 Input File Format  
+## Step 2: Input File Format  
 
-### 1️⃣ **Tuple Input Format**  
-A Hi-C contact file with rows in the following format:  
-`position_1 position_2 interaction_frequencies`  
+3D Unicorn accepts a Tuple Input Format: A Hi-C contact file with rows in the following format:  
+`position_1 position_2 interaction_frequencies` 
 
----
+## Step 3: Running 3DUnicorn for 3D Chromosome Structure Reconstrcution
 
-## 🚀 Usage  
-
-### Install Dependencies
-> ```bash
-> pip install -r requirements.txt
-
-### 🐍 **Running 3DUnicorn (Python)**  
-
-1. Navigate to the `src/` directory using the command:
+**1. Navigate to the `src/` directory using the command:**
 
 > ```bash
 > cd src
 
-2. Execute the following command:  
+**2. To perform 3D structure reconstruction, input parameters must be provided by modifying the parameters.txt file.**
 
-> ```bash
-> python3 main.py --parameters ../examples/parameters.txt
+For example: `../examples/parameters.txt`
 
-###  🔧 Configuration (parameters.txt):
-
-### Define the following parameters in the parameters.txt file:
+* Define the following parameters in the parameters.txt file:*
 * NUM: Number of models to generate.
 * OUTPUT_FOLDER: Path to save results.
 * INPUT_FILE: Path to the Hi-C contact file (tuple format).
-* MODEL_PATH: Path to the pre-trained model in .pytorch format, accessed from ScUnicorn/checkpoint/scunicorn_model.pytorch and copy under examples folder by creating new folder called Model.
+* MODEL_PATH: Path to the pre-trained model in .pytorch format
 * CONVERT_FACTOR: distance = 1 / (IF) ^ factor		
 * The program searches for factor within [0.1, 2.0] (default step size: 0.1) if not specified.
 * VERBOSE: true or false for controlling gradient output during optimization.
 * LEARNING_RATE: Adjust the optimization step size (max recommended: 1).
 * MAX_ITERATION: Maximum optimization iterations (may converge earlier).
 
-🔍 Example
+🔧 Configuration (parameters.txt):
+* Modify **MODEL_PATH** parameter. Provide model path: `./../../ScUnicorn/checkpoint/scunicorn_model.pytorch`
+* Modify **INPUT_FILE** parameter. Provide input file: `./../../ScUnicorn/data/mouse_test_data/chr11_500kb.txt`
+ 
 
-Refer to the examples/ folder for sample inputs and configurations.
+📌** Note:** The Hi-C input contact map is a RAW (unenhanced) scHi-C data. 
+  
+**3. Running 3DUnicorn**
+> ```bash
+> python3 main.py --parameters ../examples/parameters.txt
 
-📌 Note: The Hi-C input contact map should be located at the specified path and accessed from ScUnicorn/data/mouse_test_data/chr11_500kb.txt
- and copy it under examples folder by creating new folder RAW.
 
-📤 Output
+**4. Output**
 
 3DUnicorn generates the following files:
 * *.pdb: 3D reconstructed genome structure. Visualize using tools like PyMOL, Chimera, or GenomeFlow.
