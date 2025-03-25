@@ -39,14 +39,14 @@ Define the following parameters in the parameters.txt file:
 	• NUM: Number of models to generate.
 	• OUTPUT_FOLDER: Path to save results.
 	• INPUT_FILE: Path to the Hi-C contact file (tuple format).
-        • MODEL_PATH: Path to the pre-trained model in .npz format. 
+        • MODEL_PATH: Path to the pre-trained model in .npz format and please download from zenodo and create Model folder and place inside it. 
 	• CONVERT_FACTOR: distance = 1 / (IF) ^ factor		
 	• The program searches for factor within [0.1, 2.0] (default step size: 0.1) if not specified.
 	• VERBOSE: true or false for controlling gradient output during optimization.
 	• LEARNING_RATE: Adjust the optimization step size (max recommended: 1).
 	• MAX_ITERATION: Maximum optimization iterations (may converge earlier).
 
-📌 Note: To run 3DUnicorn on different input datasets, update the data_path variable in main.py accordingly.
+📌 Note: To run 3DUnicorn on different input datasets, update the data_path variable in main.py accordingly and please download from zenodo and create RAW folder and place inside it.
 
 🔍 Example
 
