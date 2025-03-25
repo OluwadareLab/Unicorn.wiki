@@ -4,7 +4,7 @@
 
 ---
 
-## Step 1: Change Directory from Unicorn Home to 3D Unicorn Folder
+## 1: Change Directory from Unicorn Home to 3D Unicorn Folder
 
 > `cd 3DUnicorn/`
 
@@ -23,19 +23,19 @@ Below is the File Structure inside the 3DUnicorn Directory
 
 ---
 
-## Step 2: Input File Format  
+## 2: Input File Format  
 
 3D Unicorn accepts a Tuple Input Format: A Hi-C contact file with rows in the following format:  
 `position_1 position_2 interaction_frequencies` 
 
-## Step 3: Running 3DUnicorn for 3D Chromosome Structure Reconstrcution
+## 3: Running 3DUnicorn for 3D Chromosome Structure Reconstrcution
 
-**1. Navigate to the `src/` directory using the command:**
+**I. Navigate to the `src/` directory using the command:**
 
 > ```bash
 > cd src
 
-**2. To perform 3D structure reconstruction, input parameters must be provided by modifying the parameters.txt file.**
+**II. To perform 3D structure reconstruction, input parameters must be provided by modifying the parameters.txt file.**
 
 For example: `../examples/parameters.txt`
 
@@ -60,12 +60,12 @@ For example: `../examples/parameters.txt`
  
 
   
-**3. Running 3DUnicorn**
+**III. Running 3DUnicorn**
 > ```bash
 > python3 main.py --parameters ../examples/parameters.txt
 
 
-**4. Output**
+**IV. Output**
 
 3DUnicorn generates the following files:
 * *.pdb: 3D reconstructed genome structure. Visualize using tools like PyMOL, Chimera, or GenomeFlow.
