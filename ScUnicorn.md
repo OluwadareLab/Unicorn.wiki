@@ -13,7 +13,7 @@ wget https://zenodo.org/uploads/15079331?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImRk
 
 ### 1.0 Navigate to the ScUnicorn Directory
 
-After completing setup instructions, navigate to the **ScUnicorn** folder:
+After completing setup instructions [Unicorn Wiki](https://github.com/OluwadareLab/Unicorn/wiki), navigate to the **ScUnicorn** folder:
 
 ```bash
 cd ScUnicorn
