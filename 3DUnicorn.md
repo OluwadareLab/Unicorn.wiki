@@ -1,4 +1,5 @@
 # 3DUnicorn: 3D Genome Structure Reconstruction
+
 3DUnicorn enhances 3D genome reconstruction from single-cell Hi-C data using blind super-resolution and optimization for accurate, high-resolution chromatin modeling.
 
 ---
@@ -49,12 +50,14 @@ For example: `../examples/parameters.txt`
 * LEARNING_RATE: Adjust the optimization step size (max recommended: 1).
 * MAX_ITERATION: Maximum optimization iterations (may converge earlier).
 
-🔧 Configuration (parameters.txt):
+**Note:** 
+* The Hi-C input contact map is a RAW (unenhanced) scHi-C data. 
+* The Model path 
+**Configuration (parameters.txt):**
 * Modify **MODEL_PATH** parameter. Provide model path: `./../../ScUnicorn/checkpoint/scunicorn_model.pytorch`
 * Modify **INPUT_FILE** parameter. Provide input file: `./../../ScUnicorn/data/mouse_test_data/chr11_500kb.txt`
  
 
-📌** Note:** The Hi-C input contact map is a RAW (unenhanced) scHi-C data. 
   
 **3. Running 3DUnicorn**
 > ```bash
