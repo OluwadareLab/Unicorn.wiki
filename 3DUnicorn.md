@@ -1,5 +1,6 @@
 
 ## 1: Change Directory from Unicorn Home to 3D Unicorn Folder
+After completing setup instructions as seen in the [Unicorn Wiki](https://github.com/OluwadareLab/Unicorn/wiki), navigate to the 3D Unicorn folder:
 
 > `cd 3DUnicorn/`
 
